@@ -1,5 +1,5 @@
 import { useState } from "react";
-import TopBar from "./components/TopBar";
+
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import HelpOptions from "./components/HelpOptions";
@@ -16,7 +16,6 @@ export default function App() {
   const [chat, setChat] = useState(false);
   return (
     <>
-      <TopBar />
       <Header />
       <main>
         <Hero onChat={() => setChat(true)} />
