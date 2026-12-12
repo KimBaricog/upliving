@@ -12,7 +12,7 @@ export default function Header() {
         <nav id="site-nav" className={open ? 'open' : ''}>
           {links.map(([href, label]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
         </nav>
-        <a className="btn primary cta" href="#booking">Book a support</a>
+        <a className="btn primary cta" href="#booking"><span className="cta-full">Book a support</span><span className="cta-short">Book</span></a>
         <button className="menu-btn" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>
           {open ? 'Close' : 'Menu'}
         </button>

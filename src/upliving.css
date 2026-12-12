@@ -1299,3 +1299,291 @@ nav a:hover {
     animation: none;
   }
 }
+
+/* ---------- Mobile refinements ---------- */
+html,
+body {
+  overflow-x: clip; /* decorative shapes must never cause sideways scrolling */
+}
+.hero {
+  overflow: hidden;
+}
+.fab {
+  right: calc(16px + env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.fab svg {
+  width: 20px;
+  height: 20px;
+}
+.cta-short {
+  display: none;
+}
+@media (max-width: 800px) {
+  .section {
+    padding-block: 48px 0;
+  }
+  .vision,
+  .faq {
+    margin-top: 48px;
+  }
+  .vision {
+    padding: 44px 0;
+  }
+  .booking {
+    padding-top: 48px;
+  }
+
+  /* Hero: smaller image, decorative shapes kept inside the screen */
+  .hero-grid {
+    gap: 36px;
+  }
+  .hero p {
+    font-size: 17px;
+    margin: 18px 0 24px;
+  }
+  .art {
+    width: min(100% - 40px, 340px);
+  }
+  .art::before {
+    width: 180px;
+    height: 180px;
+    top: -22px;
+    right: -22px;
+  }
+  .art::after {
+    width: 110px;
+    height: 110px;
+    border-width: 9px;
+    left: -22px;
+    bottom: -18px;
+  }
+  .art img {
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  /* Services: area tabs become a swipeable row */
+  .explorer .tabs {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 20px;
+    margin-inline: -20px;
+    padding: 2px 20px 6px;
+    scrollbar-width: none;
+  }
+  .explorer .tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .explorer .tabs button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    scroll-snap-align: start;
+    border-radius: 99px;
+    padding: 10px 16px;
+  }
+  .area-img {
+    border-radius: 18px;
+  }
+  .services {
+    padding: 4px 16px;
+    border-radius: 18px;
+  }
+  /* icon | text, with the Book button under the text – consistent for every service */
+  .services li {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    column-gap: 14px;
+    row-gap: 8px;
+    align-items: start;
+  }
+  .book-link {
+    grid-column: 2;
+    justify-self: start;
+    margin-left: 0;
+    padding: 8px 18px;
+  }
+
+  /* About */
+  .vision-img {
+    border-radius: 22px 22px 22px 80px;
+    border-width: 4px;
+  }
+
+  /* NDIS badge */
+  .ndis {
+    gap: 24px;
+  }
+  .ndis > img {
+    max-width: 140px;
+    border-width: 10px;
+    border-radius: 22px;
+  }
+
+  /* Gallery captions shouldn't cover small photos */
+  .gallery-grid figcaption {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  /* Booking form: more room for fields */
+  .booking-grid {
+    gap: 28px;
+  }
+  .booking-form {
+    padding: 20px 16px;
+    border-radius: 22px;
+    gap: 14px;
+  }
+  .booking-form .btn.wide {
+    padding: 14px 24px;
+    font-size: 15px;
+  }
+
+  /* FAQ */
+  .faq {
+    border-radius: 32px 32px 0 0;
+    padding: 44px 0 56px;
+  }
+  details {
+    padding: 14px 16px;
+  }
+
+  /* Footer: wide column for the email so it doesn't break mid-word */
+  .footer {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  .footer-grid {
+    overflow-wrap: normal;
+    row-gap: 28px;
+  }
+  .footer-grid > div:first-child,
+  .footer-grid > div:last-child {
+    grid-column: 1 / -1;
+  }
+  .footer-grid a,
+  .footer-grid span {
+    padding: 3px 0;
+  }
+  .footer-base {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Larger tap targets */
+  nav.open a {
+    padding: 14px 4px;
+  }
+  details summary {
+    min-height: 28px;
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  /* iOS zooms into inputs with text under 16px */
+  input,
+  select,
+  textarea,
+  .chat-input input,
+  .chat-form input,
+  .chat-form select {
+    font-size: 16px;
+  }
+  .hero .actions .btn {
+    flex: 1 1 auto;
+    white-space: nowrap;
+    padding-inline: 18px;
+  }
+  /* Chat button becomes a compact round button */
+  .fab {
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+  .fab .fab-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .fab svg {
+    width: 26px;
+    height: 26px;
+  }
+  .chat {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .chat-head {
+    padding-top: calc(14px + env(safe-area-inset-top));
+  }
+}
+
+/* Small phones (iPhone SE, older Androids) */
+@media (max-width: 380px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+  .header img {
+    width: 48px;
+  }
+  .header .cta {
+    padding: 9px 14px;
+  }
+  .cta-full {
+    display: none;
+  }
+  .cta-short {
+    display: inline;
+  }
+  .menu-btn {
+    padding: 8px 12px;
+  }
+  h1 {
+    font-size: 40px;
+  }
+  .help-grid {
+    grid-template-columns: 1fr;
+  }
+  .help-grid a {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .help-img {
+    width: 38%;
+    aspect-ratio: auto;
+    flex-shrink: 0;
+  }
+  .help-body {
+    padding: 14px;
+  }
+  .help-grid .help-body .ico {
+    margin: 0 0 8px;
+    width: 36px;
+    height: 36px;
+  }
+  .values ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gallery-grid {
+    grid-auto-rows: 130px;
+    gap: 10px;
+  }
+  .explorer .tabs {
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+}

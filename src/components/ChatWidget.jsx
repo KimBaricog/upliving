@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { greeting, respond, serviceText, areaOf } from './chat/assistant'
+import Icon from './Icon'
 
 const STORE_KEY = 'upliving-chat'
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -145,7 +146,12 @@ export default function ChatWidget({ open, setOpen, onBook, onExplore }) {
   }
 
   if (!open) {
-    return <button ref={fab} className="btn gold fab" onClick={() => setOpen(true)} aria-label="Open chat">Chat with us</button>
+    return (
+      <button ref={fab} className="btn gold fab" onClick={() => setOpen(true)}>
+        <Icon name="chat" />
+        <span className="fab-label">Chat with us</span>
+      </button>
+    )
   }
 
   const last = messages[messages.length - 1]
