@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <rect width="800" height="800" fill="#fde9d7"/>
+  <circle cx="704" cy="96" r="186.66666666666666" fill="#8a4b12" opacity=".08"/>
+  <circle cx="64" cy="736" r="146.66666666666669" fill="none" stroke="#8a4b12" stroke-width="26.666666666666668" opacity=".1"/>
+  <g transform="translate(333.3333333333333 273.3333333333333)" fill="none" stroke="#8a4b12" stroke-width="9.523809523809524" stroke-linejoin="round" opacity=".7">
+    <rect x="0" y="0" width="133.33333333333334" height="104.00000000000001" rx="16.666666666666668"/>
+    <circle cx="42.66666666666667" cy="37.33333333333334" r="13.333333333333334"/>
+    <path d="M8 93.33333333333333 L50.66666666666667 56 L77.33333333333333 80 L96 64 L125.33333333333333 93.33333333333333"/>
+  </g>
+  <text x="400" y="460" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="42" font-weight="700" fill="#8a4b12">Shared home</text>
+  <text x="400" y="506.6666666666667" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="24" fill="#8a4b12" opacity=".7">Placeholder · 800×800 · gallery-5</text>
+</svg>

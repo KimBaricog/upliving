@@ -1,16 +1,47 @@
-# React + Vite
+# Upliving website
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + Vite site for Upliving Care and Community Services, with an online booking form and a staff admin dashboard backed by [Supabase](https://supabase.com).
 
-Currently, two official plugins are available:
+- **Website**: `/` – services, booking form (`#booking`), FAQ, chat helper
+- **Admin**: `/#/admin` – sign in to see and manage every booking request (also linked as "Staff login" in the footer)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Setup
 
-## React Compiler
+1. **Create a Supabase project** at supabase.com.
+2. **Create the database**: in the dashboard open *SQL Editor → New query*, paste all of [`supabase/schema.sql`](supabase/schema.sql) and click *Run*.
+3. **Create a staff login**: *Authentication → Users → Add user* (email + password, tick *Auto confirm*).
+4. **Make that user an admin** (SQL Editor):
+   ```sql
+   insert into public.admin_users (user_id)
+   select id from auth.users where email = 'staff@example.com';
+   ```
+5. **Turn off public sign-ups** (recommended): *Authentication → Sign In / Providers → Allow new users to sign up* → off. Admin access already requires step 4, but this keeps stray accounts out.
+6. **Connect the site**: copy `.env.example` to `.env` and fill in the project URL and publishable (or anon) key from *Project Settings → API*.
+7. Run it:
+   ```sh
+   npm install
+   npm run dev
+   ```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## How the data is protected
 
-## Expanding the Oxlint configuration
+- Visitors cannot read or write the `bookings` table directly. The booking form calls the `submit_booking()` database function, which validates the request, limits each phone number to 5 requests an hour, and returns a reference number.
+- Only users listed in `admin_users` can read, update (status and internal notes only) or delete bookings, enforced by Row Level Security.
+- The anon key in `.env` is designed to be public. **Never** put the `service_role` key in the frontend.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Admin features
+
+- Summary: total requests, new requests awaiting contact, confirmed upcoming, last 7 days
+- Alert when new requests have waited more than 24 hours
+- "Coming up" list for the next 14 days, most-requested services, status pipeline
+- Searchable, filterable booking table; click a row to see full details, call/email links, change status, and add internal notes
+- Live updates (Supabase Realtime) and CSV export
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build to `dist/` (deploy to Netlify, Vercel, etc. — set the two `VITE_SUPABASE_*` variables there too) |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Lint with oxlint |
