@@ -12,7 +12,7 @@ function loadChat() {
   } catch {
     // storage unavailable – start fresh
   }
-  return { messages: [{ id: 1, ...greeting() }], topic: '' }
+  return { messages: [{ id: 1, ...greeting() }], ctx: {} }
 }
 
 // Renders **bold** and line breaks without injecting HTML.
@@ -71,7 +71,8 @@ export default function ChatWidget({ open, setOpen, onBook, onExplore }) {
   const timer = useRef(null)
   const wasOpen = useRef(open)
 
-  const { messages, topic } = chat
+  const { messages } = chat
+  const ctx = chat.ctx ?? {}
 
   useEffect(() => {
     try {
@@ -105,12 +106,12 @@ export default function ChatWidget({ open, setOpen, onBook, onExplore }) {
     push({ from: 'me', text: q })
     setText('')
     setTyping(true)
-    const reply = respond(q)
+    const { ctx: nextCtx, ...reply } = respond(q, ctx)
     const delay = reducedMotion() ? 100 : Math.min(450 + reply.text.length * 4, 1300)
     timer.current = setTimeout(() => {
       setTyping(false)
       setChat((c) => ({
-        topic: reply.topic || c.topic,
+        ctx: nextCtx,
         messages: [...c.messages, { id: Date.now(), from: 'bot', ...reply }],
       }))
     }, delay)
@@ -120,14 +121,14 @@ export default function ChatWidget({ open, setOpen, onBook, onExplore }) {
     if (a.type === 'callback') return ask('Request a callback')
     if (a.type === 'book') {
       setOpen(false)
-      onBook('')
+      onBook(a.value || '')
     }
   }
 
   function restart() {
     clearTimeout(timer.current)
     setTyping(false)
-    setChat({ messages: [{ id: Date.now(), ...greeting() }], topic: '' })
+    setChat({ messages: [{ id: Date.now(), ...greeting() }], ctx: {} })
   }
 
   function callbackDone(id, { name, reference, bestTime }) {
@@ -188,7 +189,7 @@ export default function ChatWidget({ open, setOpen, onBook, onExplore }) {
               <a key={href} className="chat-link" href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">{label} ↗</a>
             ))}
 
-            {m.form === 'callback' && <CallbackForm topic={topic} onDone={(r) => callbackDone(m.id, r)} />}
+            {m.form === 'callback' && <CallbackForm topic={ctx.service || ''} onDone={(r) => callbackDone(m.id, r)} />}
             {m.formDone && <p className="chat-sent">✓ Callback requested</p>}
 
             {m === last && !typing && (m.actions || m.quick) && (

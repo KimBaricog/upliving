@@ -5,9 +5,10 @@ export default function Hero({ onChat }) {
     <section className="hero" id="home">
       <div className="wrap hero-grid">
         <div>
-          <h1>
-            Support. Empower.<span>Thrive.</span>
-          </h1>
+          <h1>Individualised and Empowerment-Based Support</h1>
+          <p className="slogan">
+            Support. Empower. <span>Thrive.</span>
+          </p>
           <p>
             Person-centred NDIS supports across Melbourne and surrounding
             suburbs. Tell us what matters to you, and we’ll build the support

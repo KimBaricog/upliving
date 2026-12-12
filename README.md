@@ -37,6 +37,12 @@ React + Vite site for Upliving Care and Community Services, with an online booki
 - Searchable, filterable booking table; click a row to see full details, call/email links, change status, and add internal notes
 - Live updates (Supabase Realtime) and CSV export
 
+## Photos
+
+Original photos live in `src/assets/photos/`. The website uses small compressed WebP copies in `src/assets/photos/web/`, made by `npm run images`.
+
+To swap a photo: put the new original in `src/assets/photos/`, update its file name in `scripts/optimize-images.mjs`, run `npm run images`, then update its `alt` text in `src/data/images.js`.
+
 ## Scripts
 
 | Command | What it does |
@@ -45,3 +51,4 @@ React + Vite site for Upliving Care and Community Services, with an online booki
 | `npm run build` | Production build to `dist/` (deploy to Netlify, Vercel, etc. — set the two `VITE_SUPABASE_*` variables there too) |
 | `npm run preview` | Preview the production build |
 | `npm run lint` | Lint with oxlint |
+| `npm run images` | Resize and compress the photos for the website |
