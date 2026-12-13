@@ -129,6 +129,7 @@ Warm, natural, photorealistic architectural photo, bright warm afternoon light, 
 
 Scene: the front of a modern, accessible single-storey Australian home with a gentle ramp to the front door, a neat garden and a welcoming porch.
 ```
+dont forget the logo
 
 ### 15. `booking.jpg` · ratio **4:3** · attach reference
 
@@ -137,7 +138,7 @@ Use the attached reference image only for the photo style, lighting, colours and
 
 Scene: a friendly team member in the purple polo shirt smiling while talking on a phone headset at a bright, tidy desk with a notepad and a plant nearby.
 ```
-
+dont forget the logo
 ---
 
 ## Checklist

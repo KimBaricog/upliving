@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Lexend:wght@500;600;700&display=swap");
 :root {
   --ink: #2a1458;
   --purple: #5b2a9d;
@@ -149,36 +149,6 @@ h1 span {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-}
-.art {
-  position: relative;
-  isolation: isolate;
-}
-.art::before,
-.art::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  z-index: -1;
-}
-.art::before {
-  width: 260px;
-  height: 260px;
-  background: var(--gold);
-  top: -34px;
-  right: -34px;
-}
-.art::after {
-  width: 150px;
-  height: 150px;
-  border: 12px solid var(--purple);
-  bottom: -26px;
-  left: -34px;
-}
-.art img {
-  display: block;
-  width: 100%;
-  border-radius: 34px 34px 26px 130px;
 }
 .section {
   padding-block: 64px 0;
@@ -359,10 +329,6 @@ h2 {
     grid-template-columns: 1fr;
     gap: 48px;
   }
-  .art {
-    width: min(100% - 20px, 400px);
-    margin-inline: auto;
-  }
   .help-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -440,16 +406,6 @@ h2 {
 }
 .services li + li {
   border-top: 1px solid var(--line);
-}
-.vision {
-  background: var(--ink);
-  color: #fff;
-  border-radius: 48px;
-  padding: 64px 0;
-  margin-top: 64px;
-}
-.vision h3 {
-  color: var(--gold);
 }
 .two {
   display: grid;
@@ -612,9 +568,6 @@ details p {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
     overflow-wrap: anywhere;
-  }
-  .vision {
-    border-radius: 28px;
   }
 }
 
@@ -1209,25 +1162,6 @@ nav a:hover {
   }
 }
 /* About */
-.vision-grid {
-  display: grid;
-  grid-template-columns: 0.9fr 1.3fr;
-  gap: 56px;
-  align-items: center;
-}
-.vision-img {
-  aspect-ratio: 9 / 10;
-  border-radius: 28px 28px 28px 110px;
-  border: 6px solid var(--gold);
-}
-.vision-text {
-  display: grid;
-  gap: 32px;
-}
-.vision-text p {
-  margin-top: 8px;
-  opacity: 0.9;
-}
 /* Gallery */
 .gallery > p {
   margin-top: 4px;
@@ -1273,14 +1207,6 @@ nav a:hover {
   margin-top: 24px;
 }
 @media (max-width: 800px) {
-  .vision-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-  .vision-img {
-    max-width: 380px;
-    aspect-ratio: 4 / 3;
-  }
   .gallery-grid {
     grid-template-columns: 1fr 1fr;
     grid-auto-rows: 160px;
@@ -1331,12 +1257,8 @@ body {
   .section {
     padding-block: 48px 0;
   }
-  .vision,
   .faq {
     margin-top: 48px;
-  }
-  .vision {
-    padding: 44px 0;
   }
   .booking {
     padding-top: 48px;
@@ -1349,26 +1271,6 @@ body {
   .hero p {
     font-size: 17px;
     margin: 18px 0 24px;
-  }
-  .art {
-    width: min(100% - 40px, 340px);
-  }
-  .art::before {
-    width: 180px;
-    height: 180px;
-    top: -22px;
-    right: -22px;
-  }
-  .art::after {
-    width: 110px;
-    height: 110px;
-    border-width: 9px;
-    left: -22px;
-    bottom: -18px;
-  }
-  .art img {
-    aspect-ratio: 1;
-    object-fit: cover;
   }
 
   /* Services: area tabs become a swipeable row */
@@ -1415,10 +1317,6 @@ body {
   }
 
   /* About */
-  .vision-img {
-    border-radius: 22px 22px 22px 80px;
-    border-width: 4px;
-  }
 
   /* NDIS badge */
   .ndis {
@@ -1614,7 +1512,7 @@ body {
 
 /* Hero headline + slogan */
 .hero h1 {
-  font-size: clamp(34px, 4.6vw, 54px);
+  font-size: clamp(38px, 5.2vw, 62px);
   line-height: 1.12;
   text-wrap: balance;
 }
@@ -1634,6 +1532,888 @@ body {
 }
 @media (max-width: 380px) {
   .hero h1 {
-    font-size: 31px;
+    font-size: 34px;
+  }
+}
+
+/* Services: "Read more" full description */
+.services li {
+  flex-wrap: wrap;
+}
+.read-more {
+  margin-top: 6px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--purple);
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.read-more:hover {
+  text-decoration-thickness: 2px;
+}
+.service-details {
+  flex-basis: 100%;
+  grid-column: 1 / -1;
+  margin: 4px 0 4px 54px;
+  padding: 16px 18px;
+  background: var(--lilac);
+  border-radius: 16px;
+  animation: photo-in 0.25s ease-out;
+}
+.services .service-details p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+  max-width: 68ch;
+}
+.services .service-details p + p {
+  margin-top: 10px;
+}
+@media (max-width: 800px) {
+  .service-details {
+    margin-left: 0;
+    padding: 14px;
+  }
+}
+
+/* =====================================================================
+   Design refresh: split hero, square buttons, uppercase display headings,
+   centred section titles, photo cards and alternating grey bands.
+   Keeps Upliving's purple and gold. Later rules here override the ones above.
+   ===================================================================== */
+:root {
+  --grey: #f5f4f7;
+  --display: "Lexend", "Jost", system-ui, sans-serif;
+}
+body {
+  font-family: "Jost", system-ui, sans-serif;
+  font-size: 16.5px;
+}
+
+/* Headings: uppercase, spaced, purple */
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+}
+h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  color: var(--purple);
+}
+h3 {
+  font-weight: 600;
+}
+.section > h2,
+.section > h2 + p {
+  text-align: center;
+}
+.section > h2 + p {
+  max-width: 620px;
+  margin: 8px auto 0;
+}
+
+/* Buttons: square, uppercase, small spaced lettering */
+.btn {
+  border-radius: 2px;
+  padding: 13px 24px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border-width: 2px;
+}
+.btn:hover:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+  filter: brightness(1.12);
+}
+.btn.dark {
+  background: var(--ink);
+  color: #fff;
+}
+.btn.light {
+  background: transparent;
+  color: #fff;
+  border-color: #fff;
+}
+.btn.light:hover {
+  background: #fff;
+  color: var(--purple);
+  filter: none;
+}
+.outline {
+  border-color: var(--purple);
+  color: var(--purple);
+}
+.outline:hover:not(:disabled) {
+  background: var(--purple);
+  color: #fff;
+  filter: none;
+}
+
+/* Header: logo left, small uppercase links with an underline on hover */
+.header {
+  padding: 12px 0;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.header .wrap {
+  width: min(1240px, 100% - 48px);
+}
+nav {
+  gap: 26px;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+nav a {
+  padding: 4px 0;
+}
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--purple);
+  transform: scaleX(0);
+  transition: transform 0.2s;
+}
+nav a:hover::after,
+nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+.menu-btn {
+  border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 12px;
+}
+
+/* Hero: photo on one half, solid purple panel on the other */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: min(620px, 80vh);
+  padding: 0;
+  border-radius: 0;
+  background: var(--purple);
+}
+.hero-img {
+  height: 100%;
+  min-height: 360px;
+}
+.hero-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 56px clamp(24px, 5vw, 72px);
+  color: #fff;
+}
+.hero h1 {
+  font-size: clamp(32px, 4vw, 54px);
+  line-height: 1.15;
+  color: #fff;
+  max-width: 14ch;
+}
+.hero .slogan {
+  margin: 20px 0 32px;
+  font-size: clamp(18px, 1.8vw, 22px);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+.hero .slogan span {
+  color: var(--gold);
+}
+.hero .actions {
+  justify-content: center;
+}
+
+/* Intro strip under the hero */
+.intro {
+  padding: 48px 0;
+  text-align: center;
+}
+.intro-lead {
+  font-size: 20px;
+  font-weight: 500;
+}
+.intro p + p {
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* "What do you need help with?" on a grey band, square photo cards */
+#help {
+  width: 100%;
+  background: var(--grey);
+  padding: 64px max(20px, (100% - 1012px) / 2);
+}
+.help-grid {
+  margin-top: 32px;
+  gap: 20px;
+}
+.help-grid a,
+.help-grid a:nth-child(n) {
+  background: #fff;
+  color: var(--ink);
+  border-radius: 0;
+  text-align: center;
+}
+.help-grid a:nth-child(3) span {
+  color: var(--muted);
+}
+.help-grid a:hover {
+  outline: 0;
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px #2a14581f;
+}
+.help-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.help-grid .help-body .ico {
+  background: var(--purple);
+  color: #fff;
+}
+
+/* Services: centred tabs, wide area photo, 2-column cards */
+.explorer {
+  display: block;
+  margin-top: 28px;
+}
+.explorer .tabs {
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+}
+.explorer .tabs button {
+  border-radius: 2px;
+  padding: 11px 18px;
+  background: var(--grey);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+.explorer .tabs button[aria-pressed="true"] {
+  background: var(--purple);
+  color: #fff;
+}
+.area-img {
+  aspect-ratio: 16 / 5;
+  border-radius: 0;
+  margin-bottom: 24px;
+}
+.services {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+.services li,
+.services li + li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  background: var(--grey);
+  border: 0;
+  padding: 28px 24px;
+}
+.services li.open {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+.services .ico {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--purple);
+  color: #fff;
+  margin-bottom: 6px;
+}
+.services h3 {
+  font-size: 17px;
+  line-height: 1.35;
+}
+.services p {
+  font-size: 15px;
+}
+.read-more {
+  margin-top: 2px;
+}
+.service-details {
+  margin: 10px 0 4px;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  text-align: left;
+}
+.book-link {
+  margin-top: 12px;
+  border-radius: 2px;
+  border-width: 2px;
+  padding: 9px 22px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* "Who we are": text on grey, full-bleed photo beside it */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 72px;
+  background: var(--grey);
+}
+.about-text {
+  display: grid;
+  gap: 22px;
+  align-content: center;
+  justify-items: start;
+  padding: 64px clamp(24px, 6vw, 96px);
+}
+.about-text h3 {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+.about-text p {
+  color: var(--muted);
+}
+.about-img {
+  height: 100%;
+  min-height: 420px;
+}
+
+/* NDIS, values and gallery: squarer shapes */
+.ndis > img {
+  border-radius: 0;
+}
+.ndis li {
+  border-radius: 0;
+  background: var(--grey);
+}
+.ndis h2 {
+  font-size: clamp(22px, 2.6vw, 28px);
+}
+.values .ico {
+  background: var(--purple);
+  color: #fff;
+}
+.gallery-grid figure {
+  border-radius: 0;
+}
+.gallery-grid figcaption {
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 11px;
+}
+
+/* Call-to-action band */
+.cta-band {
+  margin-top: 72px;
+  padding: 56px 0;
+  background: var(--purple);
+  color: #fff;
+  text-align: center;
+}
+.cta-band h2 {
+  color: #fff;
+}
+.cta-band p {
+  max-width: 560px;
+  margin: 10px auto 24px;
+  opacity: 0.9;
+}
+.cta-band .actions {
+  justify-content: center;
+}
+.cta-band .btn.primary {
+  background: #fff;
+  color: var(--purple);
+}
+.cta-band .btn.outline {
+  background: transparent;
+  border-color: #fff;
+  color: #fff;
+}
+.cta-band .btn.outline:hover {
+  background: #fff;
+  color: var(--purple);
+}
+
+/* Booking: grey band, square white fields */
+.booking {
+  padding: 72px 0;
+  background: var(--grey);
+}
+.booking-intro h2 {
+  margin-bottom: 4px;
+}
+.booking-form {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.field input,
+.field select,
+.field textarea,
+.seg label {
+  border-radius: 2px;
+}
+.booking-img,
+.booking-done {
+  border-radius: 0;
+}
+.booking-form .btn.wide {
+  width: 100%;
+}
+
+/* FAQ */
+.faq {
+  margin-top: 0;
+  border-radius: 0;
+  background: #fff;
+}
+.faq h2 {
+  text-align: left;
+}
+details {
+  border-radius: 0;
+  background: var(--grey);
+}
+.faq aside {
+  border-radius: 0;
+}
+.faq aside h3 {
+  font-family: var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 16px;
+}
+
+/* Footer */
+.footer {
+  background: #1c1230;
+}
+.footer strong {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 12px;
+}
+.footer big {
+  font-family: var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 800px) {
+  .header .wrap {
+    width: calc(100% - 40px);
+  }
+  nav a::after {
+    display: none;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .hero-img {
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .hero-panel {
+    padding: 40px 20px 44px;
+  }
+  .intro {
+    padding: 36px 0;
+  }
+  .intro-lead {
+    font-size: 18px;
+  }
+  #help {
+    padding: 48px 20px;
+  }
+  .explorer .tabs {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+  }
+  .explorer .tabs button {
+    border-radius: 2px;
+  }
+  .area-img {
+    aspect-ratio: 16 / 7;
+    border-radius: 0;
+  }
+  .services {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 0;
+  }
+  .services li,
+  .services li + li {
+    display: flex;
+    padding: 24px 18px;
+  }
+  .book-link {
+    margin: 10px 0 0;
+    justify-self: auto;
+  }
+  .about {
+    grid-template-columns: 1fr;
+    margin-top: 48px;
+  }
+  .about-img {
+    order: -1;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+  .about-text {
+    padding: 40px 20px 48px;
+  }
+  .cta-band {
+    margin-top: 48px;
+    padding: 44px 0;
+  }
+  .booking {
+    padding: 48px 0;
+  }
+  .faq {
+    border-radius: 0;
+  }
+}
+@media (max-width: 600px) {
+  .hero .actions {
+    width: 100%;
+  }
+  .hero .actions .btn {
+    flex: 1 1 100%;
+  }
+}
+@media (max-width: 380px) {
+  .hero h1 {
+    font-size: 28px;
+  }
+  .help-grid a {
+    text-align: left;
+  }
+  .help-body {
+    align-items: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  nav a::after {
+    transition: none;
+  }
+}
+
+/* Sticky header: stays at the top while the page scrolls */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 4; /* above the page, below the chat button (5) and chat window (6) */
+  transition: box-shadow 0.2s;
+}
+.header.scrolled {
+  box-shadow: 0 4px 18px #2a14581a;
+}
+/* Links like "Services" scroll the section into view below the header, not under it */
+section[id],
+main [id] {
+  scroll-margin-top: 92px;
+}
+@media (max-width: 800px) {
+  .header.open {
+    max-height: 100dvh;
+    overflow-y: auto;
+  }
+}
+
+/* Hero heading as an inverted pyramid: each line narrower than the one above.
+   Sized from the screen width so the top (widest) line never wraps. */
+.hero h1.pyramid {
+  max-width: none;
+  font-size: clamp(26px, 3.3vw, 50px);
+  line-height: 1.12;
+}
+.pyramid span {
+  display: block;
+  white-space: nowrap;
+  color: inherit; /* an older "h1 span" rule colours spans purple */
+}
+.pyramid span + span {
+  font-size: 0.84em;
+}
+@media (max-width: 800px) {
+  .hero h1.pyramid {
+    font-size: min(6.6vw, 44px);
+  }
+}
+
+/* Slimmer header (fixed height: it never resizes while scrolling), and a shorter hero so the first screen isn't all header + hero */
+.header {
+  padding: 8px 0;
+}
+
+.header img {
+  width: 48px;
+}
+.header .cta {
+  padding: 10px 18px;
+  font-size: 12px;
+}
+.hero {
+  min-height: min(520px, 68vh);
+}
+.hero-panel {
+  padding-block: 44px;
+}
+.hero .slogan {
+  margin: 16px 0 26px;
+}
+@media (max-width: 800px) {
+  .header img {
+    width: 42px;
+  }
+  .hero-img {
+    aspect-ratio: 16 / 10;
+  }
+  .hero-panel {
+    padding: 30px 20px 34px;
+  }
+  .hero .slogan {
+    margin: 12px 0 20px;
+  }
+}
+@media (max-width: 600px) {
+  /* side-by-side buttons take less height than stacked ones */
+  .hero .actions .btn {
+    flex: 1 1 0;
+    padding-inline: 10px;
+    white-space: normal;
+  }
+}
+
+/* Fix the hero's height so the tall portrait photo is cropped to it, instead of stretching the section */
+.hero {
+  min-height: 0;
+  grid-template-rows: clamp(440px, 68vh, 540px);
+}
+.hero-img {
+  height: 100%;
+  min-height: 0;
+}
+@media (max-width: 800px) {
+  .hero {
+    grid-template-rows: auto auto;
+  }
+  .hero-img {
+    height: auto;
+  }
+}
+@media (max-width: 600px) {
+  .hero .actions .btn {
+    white-space: nowrap;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    padding-inline: 8px;
+  }
+}
+
+/* =====================================================================
+   Mobile responsiveness and UX pass
+   ===================================================================== */
+
+/* Service cards: Read more and Book side by side, in every layout */
+.svc-body {
+  display: grid;
+  gap: 4px;
+}
+.svc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 18px;
+  margin-top: 10px;
+}
+.svc-actions .book-link {
+  margin-top: 0;
+}
+.read-more {
+  min-height: 40px;
+  padding: 0 4px;
+}
+.service-details .read-more {
+  display: block;
+  margin: 12px auto 0;
+}
+
+/* Chat button: round again (the square button style had overridden it) */
+.fab {
+  border-radius: 99px;
+}
+
+/* Phone held sideways: don't let the photo fill the whole screen */
+@media (max-width: 800px) and (orientation: landscape) {
+  .hero-img {
+    aspect-ratio: auto;
+    height: 46vh;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Bigger, friendlier tap targets */
+  .footer-grid a,
+  .footer-grid span,
+  .footer-base a {
+    display: block;
+    padding: 8px 0;
+  }
+  .footer-base {
+    gap: 0;
+  }
+
+  /* Phone menu: full-width rows, clearly separated */
+  nav.open {
+    padding-bottom: 12px;
+  }
+  nav.open a {
+    font-size: 14px;
+  }
+
+  /* "What do you need help with?": a compact list, photo on the left */
+  .help-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .help-grid a,
+  .help-grid a:nth-child(n) {
+    flex-direction: row;
+    align-items: stretch;
+    text-align: left;
+  }
+  .help-img {
+    width: 36%;
+    aspect-ratio: auto;
+    flex-shrink: 0;
+  }
+  .help-body {
+    align-items: flex-start;
+    justify-content: center;
+    padding: 14px 16px;
+  }
+  .help-grid .help-body .ico {
+    margin: 0 0 8px;
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Services: compact rows (icon | text), actions underneath, left aligned */
+  .area-img {
+    aspect-ratio: 2 / 1;
+    margin-bottom: 14px;
+  }
+  .services {
+    gap: 10px;
+  }
+  .services li,
+  .services li + li {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    column-gap: 14px;
+    align-items: start;
+    text-align: left;
+    padding: 18px 16px;
+  }
+  .services .ico {
+    width: 40px;
+    height: 40px;
+    margin: 0;
+  }
+  .services h3 {
+    font-size: 16px;
+  }
+  .services p {
+    font-size: 14.5px;
+  }
+  .svc-actions {
+    grid-column: 2;
+    justify-content: flex-start;
+    margin-top: 8px;
+  }
+  .service-details {
+    grid-column: 1 / -1;
+    margin-top: 14px;
+  }
+  .services .service-details p {
+    font-size: 15px;
+  }
+
+  /* NDIS badge: smaller so the heading starts sooner */
+  .ndis > img {
+    max-width: 96px;
+    border-width: 8px;
+  }
+  .ndis ol {
+    gap: 8px;
+  }
+
+  /* Gallery captions: normal case so they fit */
+  .gallery-grid figcaption {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 12px;
+    white-space: normal;
+  }
+
+  /* Call-to-action buttons: equal, full width */
+  .cta-band .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Chat button: round icon button (the square button padding had squeezed the icon) */
+  .fab {
+    border-radius: 50%;
+    padding: 0;
+  }
+  .fab svg {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+  }
+}
+
+/* Very narrow phones (320px) */
+@media (max-width: 340px) {
+  .hero .actions .btn {
+    flex-basis: 100%;
+  }
+  .help-img {
+    width: 32%;
   }
 }

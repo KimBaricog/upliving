@@ -15,11 +15,11 @@ import { serviceAreas } from '../../data/services'
 import { faqs } from '../../data/faqs'
 
 export const TOPICS = {
-  'Living at home': ['Daily Tasks / Shared Living', 'Household Tasks', 'Supported Independent Living (SIL)', 'Accommodation / Tenancy'],
-  'Getting out and about': ['Participation in the Community', 'Assistance with Travel and Transport'],
-  'Skills and work': ['Development of Life Skills', 'Finding and Keeping a Job', 'Life Stage Transitions'],
+  'Living at home': ['Assistance with Daily Tasks / Shared Living', 'Assistance with Household Tasks', 'Assistance with Daily Life Tasks in a Group or Shared Living Arrangement (SIL)', 'Accommodation / Tenancy'],
+  'Getting out and about': ['Participation in the Community', 'Innovative Community Participation', 'Group and Centre-Based Activities', 'Assistance with Travel and Transport'],
+  'Skills and work': ['Development of Life Skills', 'Assistance to Access and Maintain Employment', 'Assistance with Life Stage Transition'],
   'A break for carers': ['Respite Care (Short-Term Accommodation)'],
-  'Personal care': ['Personal Activities', 'High Intensity Daily Activities', 'Community Nursing Care'],
+  'Personal care': ['Assistance with Daily Personal Activities', 'Assistance with Household Tasks'],
 }
 
 const MAIN_MENU = ['Living at home', 'Getting out and about', 'Skills and work', 'A break for carers', 'Personal care', 'How do I get started?']
@@ -31,19 +31,19 @@ const MAIN_MENU = ['Living at home', 'Getting out and about', 'Skills and work',
 // Everyday words people use for each service. A trailing * matches any ending ("epilep*" → epilepsy, epileptic).
 const SERVICE_WORDS = {
   'Accommodation / Tenancy': ['house', 'housing', 'home to live', 'rent', 'rental', 'tenan*', 'lease', 'accommodation', 'place to live', 'somewhere to live', 'landlord', 'move house', 'new home', 'find a home', 'homeless', 'evict*', 'real estate', 'apartment', 'unit', 'flat'],
-  'Daily Tasks / Shared Living': ['daily task', 'routine', 'meal', 'cook', 'food', 'dinner', 'lunch', 'breakfast', 'meal prep', 'shared living', 'share house', 'housemate', 'everyday task', 'daily living'],
-  'Household Tasks': ['clean', 'cleaner', 'laundry', 'washing', 'housework', 'chore', 'linen', 'ironing', 'tidy', 'vacuum', 'mop', 'dishes', 'messy', 'gardening', 'garden', 'lawn', 'yard', 'bins', 'domestic'],
-  'Supported Independent Living (SIL)': ['sil', 'supported independent', 'live independently', 'independent living', 'group home', 'live on my own', 'live alone', 'own place', '24 7 support', 'overnight support', 'live in support', 'move out of home'],
+  'Assistance with Daily Tasks / Shared Living': ['daily task', 'routine', 'meal', 'cook', 'food', 'dinner', 'lunch', 'breakfast', 'meal prep', 'shared living', 'share house', 'housemate', 'everyday task', 'daily living'],
+  'Assistance with Household Tasks': ['clean', 'cleaner', 'laundry', 'washing', 'housework', 'chore', 'linen', 'ironing', 'tidy', 'vacuum', 'mop', 'dishes', 'messy', 'gardening', 'garden', 'lawn', 'yard', 'bins', 'domestic'],
+  'Assistance with Daily Life Tasks in a Group or Shared Living Arrangement (SIL)': ['sil', 'supported independent', 'live independently', 'independent living', 'group home', 'live on my own', 'live alone', 'own place', '24 7 support', 'overnight support', 'live in support', 'move out of home'],
   'Specialist Disability Accommodation (SDA)': ['sda', 'specialist disability accommodation', 'accessible home', 'accessible housing', 'wheelchair accessible', 'modified home', 'high support need', 'disability housing', 'ramp', 'hoist'],
   'Respite Care (Short-Term Accommodation)': ['respite', 'a break', 'need a break', 'short term accommodation', 'short stay', 'sta', 'holiday', 'rest', 'burnt out', 'burned out', 'exhausted', 'tired', 'time off', 'weekend away', 'overwhelm*', 'carer stress'],
-  'Personal Activities': ['shower', 'bath', 'bathing', 'dress', 'personal care', 'hygiene', 'toilet', 'toileting', 'grooming', 'getting ready', 'wash myself', 'morning routine', 'brush teeth', 'hair', 'shave', 'get out of bed', 'get dressed'],
-  'High Intensity Daily Activities': ['high intensity', 'complex need', 'complex care', 'peg', 'tube feed*', 'catheter', 'epilep*', 'seizure', 'ventilat*', 'tracheost*', 'bowel care', 'dysphagia', 'swallow*', 'diabetes', 'insulin'],
-  'Community Nursing Care': ['nurse', 'nursing', 'wound', 'medication', 'medicine', 'tablets', 'injection', 'dressing change', 'health check', 'blood pressure'],
+  'Assistance with Daily Personal Activities': ['shower', 'bath', 'bathing', 'dress', 'personal care', 'hygiene', 'toilet', 'toileting', 'grooming', 'getting ready', 'wash myself', 'morning routine', 'brush teeth', 'hair', 'shave', 'get out of bed', 'get dressed'],
   'Participation in the Community': ['community', 'social', 'socialise', 'friend', 'hobby', 'hobbies', 'outing', 'event', 'activit*', 'lonely', 'loneliness', 'group', 'sport', 'gym', 'swim*', 'club', 'go out', 'get out', 'isolated', 'fun', 'movies', 'cafe', 'park', 'beach', 'church', 'library', 'art class', 'music', 'meet people', 'make friends', 'bored'],
+  'Innovative Community Participation': ['innovative', 'volunteer*', 'community project', 'community initiative', 'give back', 'contribute', 'belong*', 'inclusion', 'communication skill', 'try something new', 'creative'],
+  'Group and Centre-Based Activities': ['group activit*', 'centre based', 'center based', 'day program', 'day centre', 'day center', 'craft', 'arts and craft', 'games', 'workshop', 'social group', 'group class', 'meet others'],
   'Assistance with Travel and Transport': ['transport', 'travel', 'drive', 'driver', 'appointment', 'bus', 'train', 'tram', 'car', 'lift', 'ride', 'taxi', 'uber', 'get around', 'doctor', 'gp', 'hospital', 'physio', 'specialist appointment', 'pick me up', 'drop off', 'public transport', 'myki'],
   'Development of Life Skills': ['life skill', 'budget', 'money', 'manage money', 'bills', 'learn', 'independence', 'independent', 'confidence', 'shopping', 'grocery', 'groceries', 'skill', 'cooking skill', 'social skill', 'catch public transport', 'self care', 'organis*', 'routine building'],
-  'Finding and Keeping a Job': ['job', 'work', 'employ*', 'career', 'resume', 'cv', 'interview', 'volunteer*', 'workplace', 'get a job', 'find work', 'keep my job', 'tafe', 'study', 'course', 'apprentice*', 'traineeship'],
-  'Life Stage Transitions': ['transition', 'leaving school', 'finish school', 'finishing school', 'moving out', 'big change', 'hospital discharge', 'retire*', 'turning 18', 'adulthood', 'leaving home', 'new stage', 'change in life'],
+  'Assistance to Access and Maintain Employment': ['job', 'work', 'employ*', 'career', 'resume', 'cv', 'interview', 'volunteer*', 'workplace', 'get a job', 'find work', 'keep my job', 'tafe', 'study', 'course', 'apprentice*', 'traineeship'],
+  'Assistance with Life Stage Transition': ['transition', 'leaving school', 'finish school', 'finishing school', 'moving out', 'big change', 'hospital discharge', 'retire*', 'turning 18', 'adulthood', 'leaving home', 'new stage', 'change in life'],
 }
 
 // Texting shorthand and common contractions → plain words.

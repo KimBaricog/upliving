@@ -1,12 +1,36 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import logo from '../assets/logo.png'
 
 const links = [['#home', 'Home'], ['#about', 'About us'], ['#services', 'Services'], ['#booking', 'Book'], ['#contact', 'Contact']]
 
 export default function Header() {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  // A soft shadow under the sticky header once the page has scrolled.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 4)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Phone menu: close it with Escape or by tapping anywhere outside the header.
+  const header = useRef(null)
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    const onTap = (e) => !header.current?.contains(e.target) && setOpen(false)
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onTap)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onTap)
+    }
+  }, [open])
+
   return (
-    <header className="header">
+    <header ref={header} className={`header${scrolled ? ' scrolled' : ''}${open ? ' open' : ''}`}>
       <div className="wrap row">
         <a href="#home"><img src={logo} alt="Upliving home" width="58" /></a>
         <nav id="site-nav" className={open ? 'open' : ''}>

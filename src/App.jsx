@@ -8,6 +8,7 @@ import VisionMission from "./components/VisionMission";
 import Ndis from "./components/Ndis";
 import Values from "./components/Values";
 import Gallery from "./components/Gallery";
+import CtaBand from "./components/CtaBand";
 import Booking from "./components/Booking";
 import Faq from "./components/Faq";
 import Footer from "./components/Footer";
@@ -45,6 +46,7 @@ function Site() {
         <Ndis />
         <Values />
         <Gallery />
+        <CtaBand onChat={() => setChat(true)} />
         <Booking service={service} setService={setService} />
         <Faq onChat={() => setChat(true)} />
       </main>

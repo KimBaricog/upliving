@@ -17,7 +17,8 @@ import areaHome from '../assets/photos/web/area-home.webp'
 import areaDaily from '../assets/photos/web/area-daily.webp'
 import areaCommunity from '../assets/photos/web/area-community.webp'
 import areaSkills from '../assets/photos/web/area-skills.webp'
-import aboutTeam from '../assets/photos/web/about-team.webp'
+import hero from '../assets/photos/web/hero.webp'
+import about from '../assets/photos/web/about.webp'
 import gallery1 from '../assets/photos/web/gallery-1.webp'
 import gallery2 from '../assets/photos/web/gallery-2.webp'
 import gallery3 from '../assets/photos/web/gallery-3.webp'
@@ -26,6 +27,9 @@ import gallery5 from '../assets/photos/web/gallery-5.webp'
 import booking from '../assets/photos/web/booking.webp'
 
 export const images = {
+  // Top of the page (split hero)
+  hero: { src: hero, alt: 'The Upliving team in purple uniforms smiling with two participants, one using a wheelchair, outside a modern building', position: 'center 55%' },
+
   // "What do you need help with?" cards
   helpHome: { src: helpHome, alt: 'A young man in a wheelchair tossing a salad while his Upliving support worker chops vegetables in a bright kitchen', position: '45% center' },
   helpCommunity: { src: helpCommunity, alt: 'A group of participants, including people using a wheelchair, crutches and a walker, laughing with two Upliving support workers on a beach boardwalk' },
@@ -38,15 +42,15 @@ export const images = {
   'Community and connection': { src: areaCommunity, alt: 'A diverse group, including a woman in a wheelchair, painting together at a community art class with an Upliving support worker', position: 'center 40%' },
   'Skills, work and transitions': { src: areaSkills, alt: 'A young man with Down syndrome learning on a laptop while his Upliving support worker points to the screen', position: 'center 35%' },
 
-  // About / vision section
-  aboutTeam: { src: aboutTeam, alt: 'The Upliving team in purple uniforms smiling with two participants, one using a wheelchair, outside a modern building', position: 'center 40%' },
+  // "Who we are" section
+  about: { src: about, alt: 'A young man in a wheelchair laughing with his Upliving support worker over a board game', position: 'center 45%' },
 
   // "Life at Upliving" gallery
   gallery: [
     { src: gallery1, alt: 'Participants painting and laughing together at a community art class', caption: 'Creative community classes', position: '40% center' },
     { src: gallery2, alt: 'A young woman with Down syndrome kneading dough with her Upliving support worker', caption: 'Building everyday skills' },
     { src: gallery3, alt: 'A young woman picking ripe tomatoes in a community garden with her Upliving support worker', caption: 'Doing what you love' },
-    { src: gallery4, alt: 'A young man in a wheelchair laughing with his Upliving support worker over a board game', caption: 'Support that feels like family' },
+    { src: gallery4, alt: 'A support worker walking with an older woman using a walking frame', caption: 'Support at your pace' },
     { src: gallery5, alt: 'A young man with Down syndrome learning on a laptop with his Upliving support worker', caption: 'Learning new things together', position: '55% center' },
   ],
 

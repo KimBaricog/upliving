@@ -22,11 +22,12 @@ const IMAGES = {
   'area-daily': ['Support_worker_helping_woman_choose_cbf9395b.jpg', 1600],
   'area-community': ['Group_enjoying_community_art_class_50cd4193.jpg', 1600],
   'area-skills': ['Man_learning_to_use_laptop_817315c6.jpg', 1600],
-  'about-team': ['Support_team_posing_with_partici…_78ed603e.jpg', 1000],
+  hero: ['Support_team_posing_with_partici…_78ed603e.jpg', 1400],
+  about: ['Support_worker_playing_board_game_97f30d3d.jpg', 1400],
   'gallery-1': ['Group_enjoying_community_art_class_50cd4193.jpg', 1200],
   'gallery-2': ['Support_worker_and_participant_c…_3d947598.jpg', 800],
   'gallery-3': ['Woman_gardening_with_support_worker_19780080.jpg', 800],
-  'gallery-4': ['Support_worker_playing_board_game_97f30d3d.jpg', 800],
+  'gallery-4': ['../hero.png', 800], // the original hero photo (small, so only used in the gallery)
   'gallery-5': ['Man_learning_to_use_laptop_f72b1e76.jpg', 800],
   booking: ['Team_member_talking_on_headset_a3008b29.jpg', 900],
 }
