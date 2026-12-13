@@ -32,13 +32,13 @@ export default function Header() {
   return (
     <header ref={header} className={`header${scrolled ? ' scrolled' : ''}${open ? ' open' : ''}`}>
       <div className="wrap row">
-        <a href="#home"><img src={logo} alt="Upliving home" width="58" /></a>
+        <a href="#home" className="brand"><img src={logo} alt="Upliving home" width="325" height="240" /></a>
         <nav id="site-nav" className={open ? 'open' : ''}>
           {links.map(([href, label]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
         </nav>
         <a className="btn primary cta" href="#booking"><span className="cta-full">Book a support</span><span className="cta-short">Book</span></a>
-        <button className="menu-btn" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>
-          {open ? 'Close' : 'Menu'}
+        <button className="menu-btn" aria-expanded={open} aria-controls="site-nav" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
+          <span className="burger" aria-hidden="true"><i /><i /><i /></span>
         </button>
       </div>
     </header>
