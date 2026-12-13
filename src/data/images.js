@@ -28,7 +28,7 @@ import booking from '../assets/photos/web/booking.webp'
 
 export const images = {
   // Top of the page (split hero)
-  hero: { src: hero, alt: 'The Upliving team in purple uniforms smiling with two participants, one using a wheelchair, outside a modern building', position: 'center 55%' },
+  hero: { src: hero, alt: 'The Upliving team in purple uniforms standing with participants, including a young man using a wheelchair, in a bright hallway', position: 'center 40%' },
 
   // "What do you need help with?" cards
   helpHome: { src: helpHome, alt: 'A young man in a wheelchair tossing a salad while his Upliving support worker chops vegetables in a bright kitchen', position: '45% center' },
