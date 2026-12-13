@@ -13,6 +13,7 @@
 // `words` lists below (any word form works; multi-word phrases are fine).
 import { serviceAreas } from '../../data/services'
 import { faqs } from '../../data/faqs'
+import { PHONE, PHONE_LINK, EMAIL, EMAIL_LINK } from '../../data/contact'
 
 export const TOPICS = {
   'Living at home': ['Assistance with Daily Tasks / Shared Living', 'Assistance with Household Tasks', 'Assistance with Daily Life Tasks in a Group or Shared Living Arrangement (SIL)', 'Accommodation / Tenancy'],
@@ -242,8 +243,8 @@ const INTENTS = [
   },
   {
     id: 'contact', label: 'How can I contact you?',
-    words: ['email', 'contact', 'phone number', 'your number', 'contact number', 'hours', 'opening hours', 'open', 'address', 'office', 'reach you', 'get in touch', 'message you'],
-    reply: () => ({ text: 'You can email us at **care@uplivingccs.com.au**, send a booking request online, or ask us to call you.', links: [['Email care@uplivingccs.com.au', 'mailto:care@uplivingccs.com.au']], actions: [bookAction(), callbackAction], offer: 'callback' }),
+    words: ['email', 'contact', 'phone number', 'your number', 'contact number', 'call you', 'ring you', 'telephone', 'hours', 'opening hours', 'open', 'address', 'office', 'reach you', 'get in touch', 'message you'],
+    reply: () => ({ text: `You can call us on **${PHONE}**, email **${EMAIL}**, send a booking request online, or ask us to call you.`, links: [[`Call ${PHONE}`, PHONE_LINK], [`Email ${EMAIL}`, EMAIL_LINK]], actions: [bookAction(), callbackAction], offer: 'callback' }),
   },
   {
     id: 'match', label: 'How do you match support workers?',

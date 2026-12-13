@@ -26,13 +26,7 @@ export const serviceAreas = {
   ],
 }
 
-export const NOT_SURE = 'Not sure yet – help me choose'
-
 export const allServices = Object.values(serviceAreas).flat().map(([, title]) => title)
-
-export const timeSlots = ['Morning (8am–12pm)', 'Afternoon (12pm–4pm)', 'Evening (4pm–7pm)']
-
-export const fundingTypes = ['NDIA-managed', 'Plan-managed', 'Self-managed', 'Not on the NDIS yet', 'Not sure']
 
 export const contactMethods = ['Phone', 'Email', 'SMS']
 

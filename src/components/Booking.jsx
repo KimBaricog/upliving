@@ -1,12 +1,13 @@
 import { useState } from 'react'
-import { serviceAreas, NOT_SURE, timeSlots, fundingTypes, contactMethods } from '../data/services'
-import { validateBooking, localToday as today } from '../lib/validateBooking'
+import { PHONE, PHONE_LINK, EMAIL, EMAIL_LINK } from '../data/contact'
+import { contactMethods } from '../data/services'
+import { validateBooking } from '../lib/validateBooking'
 import { images } from '../data/images'
 import Photo from './Photo'
 
 const empty = {
   name: '', phone: '', email: '', contactMethod: 'Phone', bookingFor: 'Myself',
-  date: '', time: '', suburb: '', funding: '', notes: '', consent: false, website: '',
+  notes: '', consent: false, website: '',
 }
 
 function Field({ label, error, hint, children, wide }) {
@@ -32,13 +33,13 @@ export default function Booking({ service, setService }) {
 
   async function submit(e) {
     e.preventDefault()
-    const { website, ...booking } = { ...form, service }
+    const { website, ...booking } = { ...form, service: service || null }
     const found = validateBooking(booking)
     setErrors(found)
     if (Object.keys(found).length) {
       setState({ status: 'error', message: 'Please check the highlighted fields.' })
       // Move focus to the first problem so keyboard and screen reader users land on it.
-      requestAnimationFrame(() => e.target.querySelector('.has-error input, .has-error select')?.focus())
+      requestAnimationFrame(() => e.target.querySelector('.has-error input, .has-error select, .has-error textarea')?.focus())
       return
     }
     setState({ status: 'sending' })
@@ -73,14 +74,14 @@ export default function Booking({ service, setService }) {
       <div className="wrap booking-grid">
         <div className="booking-intro">
           <h2>Book a support</h2>
-          <p>Tell us what you need and when suits you. We’ll call to talk it through and confirm everything — there’s no cost and no commitment.</p>
+          <p>Leave your name and number and we’ll call to talk through what you need. It only takes a minute — there’s no cost and no commitment.</p>
           <ul>
             <li><b>1</b>Send your request</li>
             <li><b>2</b>We call you within one business day</li>
             <li><b>3</b>We match you with a support worker</li>
           </ul>
           <Photo image={images.booking} className="booking-img" />
-          <p className="small">Prefer email? <a href="mailto:care@uplivingccs.com.au">care@uplivingccs.com.au</a></p>
+          <p className="small">Prefer to talk? Call <a href={PHONE_LINK}>{PHONE}</a> or email <a href={EMAIL_LINK}>{EMAIL}</a></p>
         </div>
 
         <form className="booking-form" onSubmit={submit} noValidate>
@@ -108,39 +109,15 @@ export default function Booking({ service, setService }) {
             </select>
           </Field>
 
-          <Field label="Service" error={errors.service} wide>
-            <select value={service} onChange={(e) => { setService(e.target.value); setErrors((x) => ({ ...x, service: undefined })) }} required>
-              <option value="">Choose a service…</option>
-              {Object.entries(serviceAreas).map(([area, items]) => (
-                <optgroup key={area} label={area}>
-                  {items.map(([, title]) => <option key={title}>{title}</option>)}
-                </optgroup>
-              ))}
-              <option>{NOT_SURE}</option>
-            </select>
-          </Field>
+          {service && (
+            <div className="booking-service wide">
+              <span>Enquiring about <strong>{service}</strong></span>
+              <button type="button" onClick={() => setService('')} aria-label={`Remove ${service}`}>Remove</button>
+            </div>
+          )}
 
-          <Field label="Preferred start date" error={errors.date}>
-            <input type="date" min={today()} value={form.date} onChange={set('date')} required />
-          </Field>
-          <Field label="Preferred time" error={errors.time}>
-            <select value={form.time} onChange={set('time')} required>
-              <option value="">Choose a time…</option>
-              {timeSlots.map((t) => <option key={t}>{t}</option>)}
-            </select>
-          </Field>
-          <Field label="Suburb" error={errors.suburb}>
-            <input value={form.suburb} onChange={set('suburb')} autoComplete="address-level2" required />
-          </Field>
-          <Field label="How is your NDIS plan managed?" error={errors.funding}>
-            <select value={form.funding} onChange={set('funding')} required>
-              <option value="">Choose one…</option>
-              {fundingTypes.map((t) => <option key={t}>{t}</option>)}
-            </select>
-          </Field>
-
-          <Field label="Anything else we should know? (optional)" hint="Goals, access needs or questions. Please don’t include your NDIS number or medical details." wide>
-            <textarea rows="3" maxLength="1000" value={form.notes} onChange={set('notes')} />
+          <Field label="Message (optional)" error={errors.notes} hint="Tell us a little about what you’re looking for, or any questions. Please don’t include your NDIS number or medical details." wide>
+            <textarea rows="4" maxLength="1000" value={form.notes} onChange={set('notes')} />
           </Field>
 
           {/* Honeypot for spam bots – hidden from people and screen readers */}

@@ -1,9 +1,4 @@
-import { allServices, NOT_SURE, timeSlots, fundingTypes, contactMethods } from '../data/services'
-
-export function localToday() {
-  const d = new Date()
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-}
+import { allServices, contactMethods } from '../data/services'
 
 // Field-level checks for friendly messages. The database enforces the same rules (supabase/schema.sql).
 export function validateBooking(b) {
@@ -13,12 +8,9 @@ export function validateBooking(b) {
   if (b.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email.trim())) errors.email = 'Please enter a valid email address.'
   if (b.contactMethod === 'Email' && !b.email.trim()) errors.email = 'Add an email so we can reply by email.'
   if (!contactMethods.includes(b.contactMethod)) errors.contactMethod = 'Choose how we should contact you.'
-  if (![...allServices, NOT_SURE].includes(b.service)) errors.service = 'Choose a service.'
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(b.date)) errors.date = 'Choose a date.'
-  else if (b.date < localToday()) errors.date = 'Choose today or a later date.'
-  if (!timeSlots.includes(b.time)) errors.time = 'Choose a time of day.'
-  if (b.suburb.trim().length < 2) errors.suburb = 'Please enter your suburb.'
-  if (!fundingTypes.includes(b.funding)) errors.funding = 'Choose how your plan is managed.'
+  // Service is optional: it is only set when someone pressed "Book" on a particular service.
+  if (b.service && !allServices.includes(b.service)) errors.service = 'Please choose a service from the list.'
+  if (b.notes.length > 1000) errors.notes = 'Please keep your message under 1000 characters.'
   if (!b.consent) errors.consent = 'Please agree so we can contact you.'
   return errors
 }

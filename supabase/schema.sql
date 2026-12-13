@@ -11,17 +11,26 @@ create table if not exists public.bookings (
   email         text check (email is null or (char_length(email) <= 120 and email ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$')),
   contact_method text not null check (contact_method in ('Phone', 'Email', 'SMS')),
   booking_for   text not null check (booking_for in ('Myself', 'Someone else')),
-  service       text not null check (char_length(service) between 2 and 120),
-  date          date not null,
-  time          text not null check (char_length(time) <= 40),
-  suburb        text not null check (char_length(suburb) between 2 and 80),
-  funding       text not null check (char_length(funding) <= 40),
+  -- service: only set when the customer pressed "Book" on a particular service.
+  -- date, time, suburb, funding: no longer asked for (the form was shortened); kept for older bookings.
+  service       text check (char_length(service) between 2 and 120),
+  date          date,
+  time          text check (char_length(time) <= 40),
+  suburb        text check (char_length(suburb) between 2 and 80),
+  funding       text check (char_length(funding) <= 40),
   notes         text check (char_length(notes) <= 1000),
   status        text not null default 'new' check (status in ('new', 'contacted', 'confirmed', 'completed', 'cancelled')),
   admin_notes   text not null default '' check (char_length(admin_notes) <= 4000),
   created_at    timestamptz not null default now(),
   updated_at    timestamptz not null default now()
 );
+
+-- Shortened booking form (Dec 2026): these are now optional. Safe to re-run.
+alter table public.bookings alter column service drop not null;
+alter table public.bookings alter column date    drop not null;
+alter table public.bookings alter column time    drop not null;
+alter table public.bookings alter column suburb  drop not null;
+alter table public.bookings alter column funding drop not null;
 
 create index if not exists bookings_created_at_idx on public.bookings (created_at desc);
 create index if not exists bookings_phone_idx on public.bookings (phone, created_at);
@@ -82,15 +91,15 @@ declare
   ref text;
   alphabet constant text := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   v_phone text := trim(payload->>'phone');
-  v_date date;
 begin
-  begin
-    v_date := (payload->>'date')::date;
-  exception when others then
-    raise exception 'Choose a valid date.' using errcode = '22000';
-  end;
-  if v_date < (now() at time zone 'Australia/Melbourne')::date then
-    raise exception 'Choose today or a later date.' using errcode = '22000';
+  if char_length(trim(coalesce(payload->>'name', ''))) < 2 then
+    raise exception 'Please enter your name.' using errcode = '22000';
+  end if;
+  if v_phone is null or v_phone !~ '^[+()0-9 -]{8,30}$' then
+    raise exception 'Please enter a valid phone number.' using errcode = '22000';
+  end if;
+  if char_length(coalesce(payload->>'notes', '')) > 1000 then
+    raise exception 'Please keep your message under 1000 characters.' using errcode = '22000';
   end if;
   if coalesce((payload->>'consent')::boolean, false) is not true then
     raise exception 'Consent is required.' using errcode = '22000';
@@ -106,7 +115,7 @@ begin
     from generate_series(1, 6)
   );
 
-  insert into bookings (reference, name, phone, email, contact_method, booking_for, service, date, time, suburb, funding, notes)
+  insert into bookings (reference, name, phone, email, contact_method, booking_for, service, notes)
   values (
     ref,
     trim(payload->>'name'),
@@ -114,11 +123,7 @@ begin
     nullif(trim(payload->>'email'), ''),
     payload->>'contactMethod',
     payload->>'bookingFor',
-    payload->>'service',
-    v_date,
-    payload->>'time',
-    trim(payload->>'suburb'),
-    payload->>'funding',
+    nullif(trim(payload->>'service'), ''),
     nullif(trim(payload->>'notes'), '')
   );
   return ref;

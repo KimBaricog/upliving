@@ -2498,3 +2498,66 @@ main [id] {
     transition: none;
   }
 }
+
+/* Phone number in the FAQ box */
+.faq aside .faq-call {
+  margin: 14px 0 0;
+}
+.faq-call a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* "Call" button in the CTA band: three buttons fit side by side on larger screens */
+.cta-band .actions {
+  flex-wrap: wrap;
+}
+
+/* Service area tabs on phones and tablets: all four visible as a 2 x 2 grid (no hidden sideways scrolling) */
+@media (max-width: 800px) {
+  .explorer .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    overflow: visible;
+    margin: 0 0 16px;
+    padding: 0;
+    scroll-snap-type: none;
+  }
+  .explorer .tabs button {
+    white-space: normal;
+    border-radius: 2px;
+    padding: 12px 10px;
+    min-height: 52px;
+    line-height: 1.3;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+  }
+}
+@media (max-width: 380px) {
+  .explorer .tabs {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+
+/* Booking form: the service someone pressed "Book" on, shown as a removable tag */
+.booking-service {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--lilac);
+  padding: 10px 14px;
+  border-radius: 2px;
+  font-size: 14px;
+}
+.booking-service button {
+  flex-shrink: 0;
+  color: var(--purple);
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 36px;
+}

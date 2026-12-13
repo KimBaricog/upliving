@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
+import { PHONE, EMAIL } from '../data/contact'
 
 const url = import.meta.env.VITE_SUPABASE_URL
 // Supabase's newer "publishable" key and the legacy "anon" key both work here.
@@ -12,7 +13,7 @@ if (!supabaseConfigured) {
 
 export const supabase = supabaseConfigured ? createClient(url, key) : null
 
-const NOT_CONFIGURED = 'Bookings are not connected yet. Please email care@uplivingccs.com.au.'
+const NOT_CONFIGURED = `Bookings are not connected yet. Please call ${PHONE} or email ${EMAIL}.`
 const NETWORK = 'We couldn’t reach the server. Check your connection and try again.'
 
 const friendly = (error) => {
@@ -61,7 +62,7 @@ export async function requestCallback(payload) {
   if (error) {
     if (error.code === '22000') throw new Error(error.message)
     if (/fetch|network/i.test(error.message)) throw new Error(NETWORK)
-    throw new Error('Sorry, that didn’t work. Please email care@uplivingccs.com.au.')
+    throw new Error(`Sorry, that didn’t work. Please call ${PHONE} or email ${EMAIL}.`)
   }
   return data // reference
 }

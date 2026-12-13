@@ -5,11 +5,9 @@ import { statuses } from '../data/services'
 import './admin.css'
 
 const statusLabel = Object.fromEntries(statuses)
-const OPEN = ['new', 'contacted', 'confirmed']
 
 const fmtDate = (iso) => (iso ? new Date(`${iso}T00:00`).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) : '—')
 const fmtDateTime = (iso) => new Date(iso).toLocaleString('en-AU', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })
-const shortTime = (t) => t?.split(' (')[0] ?? ''
 
 function isoDay(offset = 0) {
   const d = new Date()
@@ -102,11 +100,13 @@ function Detail({ booking, onClose, onSave, onDelete }) {
     ['Email', booking.email ? <a key="mail" href={`mailto:${booking.email}`}>{booking.email}</a> : '—'],
     ['Prefers', booking.contactMethod],
     ['Booking for', booking.bookingFor],
-    ['Service', booking.service],
-    ['Preferred date', fmtDate(booking.date)],
-    ['Preferred time', booking.time],
-    ['Suburb', booking.suburb],
-    ['Plan managed', booking.funding],
+    // Service is only set when the customer pressed "Book" on a particular service.
+    ['Service', booking.service || 'Not specified'],
+    // Older bookings (before the form was shortened) also have these details.
+    ...(booking.date ? [['Preferred date', fmtDate(booking.date)]] : []),
+    ...(booking.time ? [['Preferred time', booking.time]] : []),
+    ...(booking.suburb ? [['Suburb', booking.suburb]] : []),
+    ...(booking.funding ? [['Plan managed', booking.funding]] : []),
     ['Received', fmtDateTime(booking.createdAt)],
     ['Last updated', fmtDateTime(booking.updatedAt)],
   ]
@@ -138,8 +138,8 @@ function Detail({ booking, onClose, onSave, onDelete }) {
           </dl>
 
           <section>
-            <h3>Customer notes</h3>
-            <p className="a-quote">{booking.notes || 'No notes provided.'}</p>
+            <h3>Message</h3>
+            <p className="a-quote">{booking.notes || 'No message.'}</p>
           </section>
 
           <section>
@@ -238,35 +238,35 @@ function Dashboard({ onLogout }) {
     }
   }
 
-  const today = isoDay()
   const stats = useMemo(() => {
     const weekAgo = Date.now() - 7 * 864e5
     const counts = Object.fromEntries(statuses.map(([k]) => [k, 0]))
     const services = {}
     for (const b of bookings) {
       counts[b.status]++
-      services[b.service] = (services[b.service] || 0) + 1
+      if (b.service) services[b.service] = (services[b.service] || 0) + 1
     }
     return {
       counts,
       total: bookings.length,
       thisWeek: bookings.filter((b) => new Date(b.createdAt) > weekAgo).length,
-      upcomingConfirmed: bookings.filter((b) => b.status === 'confirmed' && b.date >= today).length,
+
       services: Object.entries(services).sort((a, b) => b[1] - a[1]).slice(0, 6),
-      upcoming: bookings
-        .filter((b) => OPEN.includes(b.status) && b.date >= today && b.date <= isoDay(14))
-        .sort((a, b) => a.date.localeCompare(b.date))
+      // New requests nobody has contacted yet, longest-waiting first.
+      waiting: bookings
+        .filter((b) => b.status === 'new')
+        .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
         .slice(0, 8),
       overdue: bookings.filter((b) => b.status === 'new' && Date.now() - new Date(b.createdAt) > 864e5).length,
     }
-  }, [bookings, today])
+  }, [bookings])
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
     return bookings
       .filter((b) => filter === 'all' || b.status === filter)
-      .filter((b) => !q || [b.reference, b.name, b.phone, b.email, b.suburb, b.service].some((v) => v?.toLowerCase().includes(q)))
-      .sort((a, b) => (sort === 'date' ? a.date.localeCompare(b.date) : b.createdAt.localeCompare(a.createdAt)))
+      .filter((b) => !q || [b.reference, b.name, b.phone, b.email, b.suburb, b.service, b.notes].some((v) => v?.toLowerCase().includes(q)))
+      .sort((a, b) => (sort === 'oldest' ? a.createdAt.localeCompare(b.createdAt) : b.createdAt.localeCompare(a.createdAt)))
   }, [bookings, query, filter, sort])
 
   const openCallbacks = callbacks?.filter((c) => c.status === 'new') ?? []
@@ -308,7 +308,7 @@ function Dashboard({ onLogout }) {
         <section className="a-stats">
           <div className="a-stat"><span>Total requests</span><strong>{stats.total}</strong></div>
           <div className="a-stat accent"><span>New · awaiting contact</span><strong>{stats.counts.new}</strong></div>
-          <div className="a-stat"><span>Confirmed upcoming</span><strong>{stats.upcomingConfirmed}</strong></div>
+          <div className="a-stat"><span>Confirmed</span><strong>{stats.counts.confirmed}</strong></div>
           <div className="a-stat"><span>Received last 7 days</span><strong>{stats.thisWeek}</strong></div>
           <a className="a-stat gold" href="#callbacks"><span>Callbacks to make</span><strong>{openCallbacks.length}</strong></a>
         </section>
@@ -355,20 +355,20 @@ function Dashboard({ onLogout }) {
 
         <section className="a-panels">
           <div className="a-panel">
-            <h2>Coming up · next 14 days</h2>
-            {stats.upcoming.length ? (
+            <h2>Waiting for a call</h2>
+            {stats.waiting.length ? (
               <ul className="a-upcoming">
-                {stats.upcoming.map((b) => (
+                {stats.waiting.map((b) => (
                   <li key={b.id}>
                     <button onClick={() => setSelectedId(b.id)}>
-                      <time>{fmtDate(b.date).replace(/ \d{4}$/, '')}</time>
-                      <span><strong>{b.name}</strong><small>{b.service} · {shortTime(b.time)}</small></span>
+                      <time title={fmtDateTime(b.createdAt)}>{timeAgo(b.createdAt)}</time>
+                      <span><strong>{b.name}</strong><small>{b.phone}{b.service ? ` · ${b.service}` : ''}</small></span>
                       <em className={`pill s-${b.status}`}>{statusLabel[b.status]}</em>
                     </button>
                   </li>
                 ))}
               </ul>
-            ) : <p className="a-empty">Nothing scheduled in the next two weeks.</p>}
+            ) : <p className="a-empty">Everyone has been contacted.</p>}
           </div>
 
           <div className="a-panel">
@@ -396,10 +396,10 @@ function Dashboard({ onLogout }) {
         <section className="a-panel a-table-panel">
           <div className="a-toolbar">
             <h2>Bookings</h2>
-            <input type="search" placeholder="Search name, reference, phone, suburb…" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search bookings" />
+            <input type="search" placeholder="Search name, reference, phone, message…" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search bookings" />
             <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort bookings">
               <option value="received">Newest first</option>
-              <option value="date">By preferred date</option>
+              <option value="oldest">Oldest first</option>
             </select>
           </div>
           <div className="a-filters" role="group" aria-label="Filter by status">
@@ -415,15 +415,14 @@ function Dashboard({ onLogout }) {
             <div className="a-table-scroll">
               <table className="a-table">
                 <thead>
-                  <tr><th>Customer</th><th>Service</th><th>Preferred</th><th>Suburb</th><th>Status</th><th>Received</th></tr>
+                  <tr><th>Customer</th><th>Service</th><th>Message</th><th>Status</th><th>Received</th></tr>
                 </thead>
                 <tbody>
                   {visible.map((b) => (
                     <tr key={b.id} onClick={() => setSelectedId(b.id)} tabIndex="0" onKeyDown={(e) => e.key === 'Enter' && setSelectedId(b.id)}>
                       <td><strong>{b.name}</strong><small>{b.reference} · {b.phone}</small></td>
-                      <td>{b.service}</td>
-                      <td>{fmtDate(b.date)}<small>{shortTime(b.time)}</small></td>
-                      <td>{b.suburb}</td>
+                      <td>{b.service || '—'}</td>
+                      <td><div className="a-msg">{b.notes || '—'}</div></td>
                       <td><span className={`pill s-${b.status}`}>{statusLabel[b.status]}</span></td>
                       <td title={fmtDateTime(b.createdAt)}>{timeAgo(b.createdAt)}</td>
                     </tr>
